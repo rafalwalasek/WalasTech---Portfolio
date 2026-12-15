@@ -107,10 +107,6 @@
     .form-button {
         padding-inline: 10px;
     }
-    #contact .scroll-up {
-        margin-right: 20px;
-    }
-
     .contact-form-title {
         font-size: 24px;
     }
@@ -178,6 +174,9 @@
 @media (max-height: 600px) {
     #about .scroll-indicator {
         display: none;
+    }
+    #about {
+        padding-bottom: 0;
     }
 }
 

@@ -122,8 +122,7 @@
 #contact .scroll-up {
     position: static;
     transform: none;
-    align-self: flex-end;
-    margin-right: 32px;
+    align-self: center;
     margin-bottom: 4px;
     gap: 4px;
 }

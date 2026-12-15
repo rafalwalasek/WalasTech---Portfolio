@@ -16,6 +16,8 @@
         #e8e6e3 96px
     );
     position: relative;
+    /* miejsce na wskaźnik przewijania, żeby treść była wyżej i nie nachodziła na niego */
+    padding-bottom: 96px;
 }
 .about-container {
     display: grid;
