@@ -1,0 +1,212 @@
+/* =========================
+   ABOUT LAYOUT
+   ========================= */
+#about {
+    display: flex;
+    align-items: center;
+    background-color: #e8e6e3;
+    /* krótkie przejście do tła sekcji „Oferta” przy dolnej krawędzi */
+    background-image: linear-gradient(
+        to top,
+        #a7bba6 0,
+        #b0c2ae 16px,
+        #bfcdbc 34px,
+        #d0d8cc 56px,
+        #dfe1da 76px,
+        #e8e6e3 96px
+    );
+    position: relative;
+}
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 48px;
+}
+
+/* =========================
+   ABOUT CONTENT
+   ========================= */
+.about-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+}
+.about-intro {
+    font-size: 22px;
+    font-weight: 500;
+}
+.about-title {
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+.about-description {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* =========================
+   ABOUT BUTTONS
+   ========================= */
+.about-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+.about-button,
+.about-button-secondary {
+    display: inline-block;
+    padding: 12px 28px;
+    border: 1px solid #171717;
+    transition: background-color 0.3s ease,
+                color 0.3s ease;
+}
+.about-button {
+    background-color: #171717;
+    color: #ffffff;
+}
+.about-button:hover {
+    background-color: #333333;
+}
+.about-button-secondary {
+    background-color: transparent;
+    color: #171717;
+}
+.about-button-secondary:hover {
+    background-color: #171717;
+    color: #ffffff;
+}
+
+/* =========================
+   TYPEWRITER
+   ========================= */
+/* ciemniejszy niebieski niż akcent – wymagany kontrast tekstu */
+#typed-text {
+    color: #1d4ed8;
+}
+.typing-cursor {
+    color: #1d4ed8;
+    animation: blink 0.8s infinite;
+}
+.typing-cursor.is-done {
+    animation: none;
+}
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* =========================
+   ABOUT IMAGE
+   ========================= */
+.about-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    isolation: isolate;
+}
+.about-image::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    width: min(100% + 48px, 620px);
+    height: min(100% + 260px, 100dvh - var(--header-height));
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+
+    /* kolor tła zdjęcia, płynnie zanikający w tło sekcji */
+    background: radial-gradient(
+        closest-side,
+        rgb(196 185 171) 0%,
+        rgb(196 185 171) 50%,
+        rgb(196 185 171 / 0.99) 55%,
+        rgb(196 185 171 / 0.94) 60%,
+        rgb(196 185 171 / 0.84) 65%,
+        rgb(196 185 171 / 0.68) 70%,
+        rgb(196 185 171 / 0.5) 75%,
+        rgb(196 185 171 / 0.32) 80%,
+        rgb(196 185 171 / 0.16) 85%,
+        rgb(196 185 171 / 0.06) 90%,
+        rgb(196 185 171 / 0.01) 95%,
+        rgb(196 185 171 / 0) 100%
+    );
+}
+.about-image img {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    object-fit: contain;
+
+    mask-image:
+        linear-gradient(
+            to right,
+            transparent 0%,
+            rgb(0 0 0 / 0.1) 3%,
+            rgb(0 0 0 / 0.35) 7%,
+            rgb(0 0 0 / 0.7) 11%,
+            rgb(0 0 0 / 0.92) 15%,
+            black 18%,
+            black 82%,
+            rgb(0 0 0 / 0.92) 85%,
+            rgb(0 0 0 / 0.7) 89%,
+            rgb(0 0 0 / 0.35) 93%,
+            rgb(0 0 0 / 0.1) 97%,
+            transparent 100%
+        ),
+        linear-gradient(
+            to bottom,
+            transparent 0%,
+            rgb(0 0 0 / 0.2) 3%,
+            rgb(0 0 0 / 0.6) 6%,
+            rgb(0 0 0 / 0.9) 9%,
+            black 12%,
+            black 76%,
+            rgb(0 0 0 / 0.88) 82%,
+            rgb(0 0 0 / 0.62) 88%,
+            rgb(0 0 0 / 0.3) 93%,
+            rgb(0 0 0 / 0.08) 97%,
+            transparent 100%
+        );
+
+    mask-composite: intersect;
+}
+
+/* =========================
+   ABOUT TYPOGRAPHY
+   ========================= */
+.about-intro {
+    font-family: var(--font-comic);
+    font-weight: 700;
+}
+#typed-text,
+.typing-cursor {
+    font-family: var(--font-code);
+    font-weight: 500;
+}
+.about-title {
+    font-family: var(--font-code);
+    font-weight: 700;
+    letter-spacing: -2px;
+}
+.about-description {
+    font-family: var(--font-main);
+    text-align: justify;
+}
+.about-button,
+.about-button-secondary {
+    font-family: var(--font-code);
+    font-size: 14px;
+    font-weight: 500;
+}
+.scroll-text {
+    font-family: var(--font-comic);
+    font-size: 15px;
+    font-weight: 700;
+}

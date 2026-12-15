@@ -1,0 +1,374 @@
+/* =========================
+   CONTACT BACKGROUND
+   ========================= */
+#contact {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100dvh - var(--header-height));
+    background-color: #e9ded0;
+    /* odstępy i pole opisu rosną razem z wysokością okna */
+    --contact-space: clamp(6px, calc((100dvh - 760px) / 8), 28px);
+    --textarea-height: clamp(72px, calc(100dvh - 790px), 160px);
+}
+.contact-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--contact-space);
+    padding-block: 4px;
+    flex: 1;
+}
+.contact-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    gap: 0;
+}
+/* =========================
+   CONTACT TYPOGRAPHY
+   ========================= */
+.contact-title {
+    font-family: var(--font-code);
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -2px;
+}
+.contact-subtitle {
+    font-family: var(--font-comic);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+/* =========================
+   CONTACT FORM
+   ========================= */
+.contact-form-wrapper {
+    width: 100%;
+}
+.contact-form-title {
+    font-family: var(--font-code);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -1px;
+    margin-bottom: 4px;
+}
+.contact-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+/* jedna linia na błąd jest zarezerwowana i pełni też rolę odstępu */
+.field-error {
+    min-height: 14px;
+    color: #9f1d1d;
+    font-size: 12px;
+    line-height: 14px;
+}
+.form-step[data-step="1"] .field-error {
+    grid-column: 1 / -1;
+}
+.form-group [aria-invalid="true"] {
+    border-color: #9f1d1d;
+}
+.form-group label {
+    font-family: var(--font-code);
+    font-size: 14px;
+    line-height: 1.4;
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: #f5eee6;
+    border: 1px solid #857869;
+    border-radius: 0;
+    font-size: 16px;
+}
+.form-group select {
+    cursor: pointer;
+}
+.form-group select:has(option[value=""]:checked),
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #6e645a;
+    font-size: 16px;
+    opacity: 1;
+}
+.form-group select option {
+    color: #171717;
+}
+.form-group textarea {
+    flex: 1 0 auto;
+    height: var(--textarea-height);
+    resize: none;
+}
+/* =========================
+   SCROLL TO TOP
+   ========================= */
+#contact .scroll-up {
+    position: static;
+    transform: none;
+    align-self: flex-end;
+    margin-right: 32px;
+    margin-bottom: 4px;
+    gap: 4px;
+}
+.scroll-up .scroll-arrow {
+    transform: rotate(225deg);
+}
+.scroll-up .scroll-wheel {
+    animation-direction: reverse;
+}
+
+/* =========================
+   FORM PROGRESS
+   ========================= */
+.form-progress {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: var(--contact-space);
+}
+.progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: #655b51;
+}
+.step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #b5a99c;
+    font-family: var(--font-code);
+    font-size: 16px;
+    transition: background-color 0.3s ease,
+                color 0.3s ease;
+}
+.step-label {
+    font-family: var(--font-code);
+    font-size: 12px;
+}
+.progress-line {
+    flex: 1;
+    height: 1px;
+    background-color: #b5a99c;
+    margin-top: 20px;
+}
+/* ACTIVE STEP */
+.progress-step.active {
+    color: #171717;
+}
+.progress-step.active .step-number {
+    background-color: #171717;
+    border-color: #171717;
+    color: #ffffff;
+}
+
+/* =========================
+   FORM STEPS
+   ========================= */
+/* wszystkie kroki leżą w jednej komórce, więc formularz ma stałą wysokość */
+.form-step {
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto 1fr;
+    align-content: start;
+    gap: 6px 16px;
+    visibility: hidden;
+}
+.form-step[data-step="1"] {
+    grid-template-rows: auto 1fr;
+}
+.form-step[data-step="3"] {
+    grid-template-rows: none;
+}
+.form-step.active {
+    visibility: visible;
+}
+.form-step-title,
+.service-options {
+    grid-column: 1 / -1;
+}
+.form-step-title {
+    font-family: var(--font-code);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* krok 2: pole opisu wypełnia miejsce, którego nie zajmują listy */
+.form-step[data-step="2"] {
+    display: flex;
+    flex-direction: column;
+}
+.form-step[data-step="2"] .form-group:has(textarea) {
+    flex: 1 0 auto;
+}
+.form-step-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+}
+.form-price-note {
+    font-size: 12px;
+    color: #555555;
+}
+/* ukryta, ale nadal zajmuje miejsce – formularz nie zmienia wysokości */
+.form-price-note.is-invisible {
+    visibility: hidden;
+}
+.form-fields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 16px; /* odstęp między rzędami daje miejsce na błąd */
+}
+.form-group[data-field="subject"] {
+    grid-column: 1 / -1;
+}
+.form-group[hidden] {
+    display: none;
+}
+/* pola tekstowe w kroku 2 mają tę samą wysokość co listy */
+.form-fields input {
+    line-height: normal;
+}
+.form-group input[readonly] {
+    cursor: default;
+}
+.form-group select:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* =========================
+   SERVICE OPTIONS
+   ========================= */
+.service-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 12px 16px;
+}
+.service-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    background-color: #f5eee6;
+    border: 1px solid #b5a99c;
+    cursor: pointer;
+    transition: background-color 0.3s ease,
+                border-color 0.3s ease;
+}
+.service-option:hover {
+    border-color: #171717;
+}
+.service-option:has(input:checked) {
+    background-color: #d6c9ba;
+    border-color: #171717;
+}
+.service-option input {
+    width: 16px;
+    height: 16px;
+    accent-color: #171717;
+    flex-shrink: 0;
+    margin-left: auto;
+}
+.service-option span {
+    font-family: var(--font-main);
+    font-size: 16px;
+}
+.service-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* =========================
+   FORM PRIVACY
+   ========================= */
+.form-privacy {
+    font-family: var(--font-main);
+    font-size: 12px;
+    line-height: 1.6;
+    color: #555555;
+}
+.form-privacy a {
+    text-decoration: underline;
+}
+.form-privacy a:hover {
+    color: #171717;
+}
+.form-required {
+    font-size: 12px;
+    color: #555555;
+}
+
+/* =========================
+   FORM NAVIGATION
+   ========================= */
+.form-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 0;
+}
+.form-button {
+    padding: 12px 24px;
+    border: 1px solid #171717;
+    border-radius: 0;
+    background-color: #171717;
+    color: #ffffff;
+    font-family: var(--font-code);
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s ease,
+                color 0.3s ease;
+}
+.form-prev {
+    background-color: transparent;
+    color: #171717;
+}
+.form-button:hover:not(:disabled) {
+    background-color: transparent;
+    color: #171717;
+}
+.form-prev:hover:not(:disabled) {
+    background-color: #171717;
+    color: #ffffff;
+}
+.form-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+.form-button[hidden] {
+    display: none;
+}
+
+.progress-step.completed {
+    color: #3f6b47;
+}
+.progress-step.completed .step-number {
+    background-color: #3f6b47;
+    border-color: #3f6b47;
+    color: #ffffff;
+}

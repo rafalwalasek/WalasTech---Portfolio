@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WalasTech | Software & Hardware</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header/header.css">
+    <link rel="stylesheet" href="css/about/about.css">
+    <link rel="stylesheet" href="css/offer/offer.css">
+    <link rel="stylesheet" href="css/contact/contact.css">
+    <link rel="stylesheet" href="css/footer/footer.css">
+    <link rel="stylesheet" href="css/responsive/responsive.css">
+
+    <script src="js/script.js" defer></script>
+    <script src="js/contact-form/contact-form.js" defer></script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Przejdź do treści</a>
+    <header class="header">
+        <div class="container header-container">
+            <a href="#about" class="logo">
+                <img src="images/logo.png" alt="" class="logo-image" width="72" height="65">
+                <div class="logo-text">
+                    <span class="logo-name">
+                        Walas<span class="logo-accent">Tech</span>
+                    </span>
+                    <span class="logo-subtitle">
+                        Software &amp; Hardware
+                    </span>
+                </div>
+            </a>
+
+            <button class="menu-toggle" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="main-navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="navigation" id="main-navigation" aria-label="Menu główne">
+                <ul class="nav-list">
+                    <li>
+                        <a href="#about" class="nav-link active">O mnie</a>
+                    </li>
+                    <li>
+                        <a href="#offer" class="nav-link">Oferta</a>
+                    </li>
+                    <li>
+                        <a href="#contact" class="nav-link">Kontakt</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main id="main-content" tabindex="-1">
+        <section id="about">
+            <div class="container about-container">
+                <div class="about-content">
+                    <span class="about-intro">
+                        Cześć! Jestem
+                        <!-- czytnik ekranu dostaje od razu pełny tekst, animacja jest przed nim ukryta -->
+                        <span id="role-name" class="visually-hidden">Web Developerem</span>
+                        <span aria-hidden="true"><span id="typed-text"></span><span class="typing-cursor">|</span></span>
+                    </span>
+
+                    <h1 class="about-title">
+                        Rafał Walasek
+                    </h1>
+
+                    <p class="about-description">
+                        Napędza mnie ciekawość i pasja do technologii.
+                        Łączę kreatywność z wiedzą techniczną,
+                        tworząc strony internetowe i składając
+                        komputery dopasowane do indywidualnych potrzeb.
+                    </p>
+
+                    <div class="about-buttons">
+                        <a href="#offer" class="about-button">Zobacz ofertę</a>
+                        <a href="#contact" class="about-button-secondary">Skontaktuj się</a>
+                    </div>
+                </div>
+
+                <div class="about-image">
+                    <img src="images/hero.webp" alt="Rafał Walasek" width="299" height="291">
+                </div>
+            </div>
+
+            <a href="#offer" class="scroll-indicator">
+                <span class="scroll-text">Poznaj moją ofertę</span>
+                <span class="scroll-mouse">
+                    <span class="scroll-wheel"></span>
+                </span>
+                <span class="scroll-arrow"></span>
+            </a>
+        </section>
+        <section id="offer">
+            <div class="container offer-container">
+                <!-- OFFER HEADER -->
+                <div class="offer-header">
+                    <h2 class="offer-title">Moja oferta</h2>
+                    <p class="offer-subtitle">
+                        Technologia dopasowana do Twoich potrzeb.
+                    </p>
+                </div>
+                <!-- OFFER SERVICES -->
+                <div class="offer-services">
+                    <!-- SOFTWARE -->
+                    <article class="offer-service offer-software">
+                        <div class="offer-image">
+                            <img src="images/software.webp" alt="Stanowisko do tworzenia stron internetowych" width="780" height="520" loading="lazy">
+                        </div>
+
+                        <span class="offer-category">
+                            01 / SOFTWARE
+                        </span>
+                        <h3 class="offer-service-title">
+                            Strony internetowe
+                        </h3>
+                        <p class="offer-description">
+                            Tworzę nowoczesne i responsywne strony internetowe, które budują profesjonalny wizerunek, wyróżniają Twoją działalność i pomagają docierać do nowych klientów.
+                        </p>
+                        <ul class="offer-list">
+                            <li>Strony wizytówkowe</li>
+                            <li>Landing page</li>
+                            <li>Responsywny design (RWD)</li>
+                            <li>Podstawowa optymalizacja SEO</li>
+                        </ul>
+                        <a href="#contact" class="offer-button" data-service="website">
+                            Zapytaj o wycenę
+                        </a>
+                    </article>
+                    <!-- HARDWARE -->
+                    <article class="offer-service offer-hardware">
+                        <div class="offer-image">
+                            <img src="images/hardware.webp" alt="Komputer z widocznymi podzespołami" width="780" height="520" loading="lazy">
+                        </div>
+
+                        <span class="offer-category">
+                            02 / HARDWARE
+                        </span>
+                        <h3 class="offer-service-title">
+                            Składanie komputerów
+                        </h3>
+                        <p class="offer-description">
+                            Składam wydajne i niezawodne komputery, dobierając podzespoły odpowiednio do Twoich potrzeb, zastosowania oraz dostępnego budżetu.
+                        </p>
+                        <ul class="offer-list">
+                            <li>Komputery gamingowe</li>
+                            <li>Komputery do pracy i nauki</li>
+                            <li>Indywidualny dobór podzespołów</li>
+                        </ul>
+                        <a href="#contact" class="offer-button" data-service="computer">
+                            Zapytaj o wycenę
+                        </a>
+                    </article>
+                </div>
+            </div>
+            <a href="#contact" class="scroll-indicator">
+                <span class="scroll-text">
+                    Porozmawiajmy o Twoim projekcie
+                </span>
+                <span class="scroll-mouse">
+                    <span class="scroll-wheel"></span>
+                </span>
+                <span class="scroll-arrow"></span>
+            </a>
+        </section>
+        <section id="contact">
+            <div class="container contact-content">
+                <!-- CONTACT HEADER -->
+                <div class="contact-header">
+                    <h2 class="contact-title">
+                        Kontakt
+                    </h2>
+                    <p class="contact-subtitle">
+                        Porozmawiajmy o Twoim projekcie.
+                    </p>
+                </div>
+                <!-- CONTACT FORM -->
+                <div class="contact-form-wrapper">
+                    <h3 class="contact-form-title">
+                        Wyślij wiadomość
+                    </h3>
+                    <div class="form-progress">
+                        <div class="progress-step active" data-step="1">
+                            <span class="step-number">01</span>
+                            <span class="step-label">Usługa</span>
+                        </div>
+                        <div class="progress-line"></div>
+                        <div class="progress-step" data-step="2">
+                            <span class="step-number">02</span>
+                            <span class="step-label">Szczegóły</span>
+                        </div>
+                        <div class="progress-line"></div>
+                        <div class="progress-step" data-step="3">
+                            <span class="step-number">03</span>
+                            <span class="step-label">Kontakt</span>
+                        </div>
+                    </div>
+                    <p class="visually-hidden" role="status" id="price-status"></p>
+                    <form class="contact-form">
+                        <!-- STEP 01 - SERVICE -->
+                        <div class="form-step active" data-step="1">
+                            <h4 class="form-step-title" tabindex="-1" id="service-question">
+                                Czego potrzebujesz? *
+                            </h4>
+                            <div class="service-options" role="radiogroup"
+                                    aria-labelledby="service-question" aria-required="true">
+                                <label class="service-option">
+                                    <img src="images/icons/globe.svg"
+                                        class="service-icon" alt="">
+                                    <span>Strona internetowa</span>
+                                    <input type="radio"
+                                        name="service"
+                                        value="website"
+                                        required>
+                                </label>
+                                <label class="service-option">
+                                    <img src="images/icons/pc-display.svg"
+                                        class="service-icon" alt="">
+                                    <span>Składanie komputera</span>
+                                    <input type="radio"
+                                        name="service"
+                                        value="computer">
+                                </label>
+                                <label class="service-option">
+                                    <img src="images/icons/people.svg"
+                                        class="service-icon" alt="">
+                                    <span>Współpraca</span>
+                                    <input type="radio"
+                                        name="service"
+                                        value="cooperation">
+                                </label>
+                                <label class="service-option">
+                                    <img src="images/icons/chat-left-text.svg"
+                                        class="service-icon" alt="">
+                                    <span>Inne</span>
+                                    <input type="radio"
+                                        name="service"
+                                        value="other">
+                                </label>
+                            </div>
+                        </div>
+                        <!-- STEP 02 - PROJECT DETAILS -->
+                        <div class="form-step" data-step="2">
+                            <div class="form-step-header">
+                                <h4 class="form-step-title" tabindex="-1">
+                                    Opowiedz mi o swoim projekcie
+                                </h4>
+                                <p class="form-price-note">
+                                    Ostateczna cena zależy od zakresu projektu
+                                </p>
+                            </div>
+                            <!-- opcje list i podpisy uzupełnia contact-form.js -->
+                            <div class="form-fields">
+                                <div class="form-group" data-field="category">
+                                    <label for="category">Rodzaj strony *</label>
+                                    <select id="category" name="category" required></select>
+                                </div>
+                                <div class="form-group" data-field="price">
+                                    <label for="price">Orientacyjna cena</label>
+                                    <input type="text" id="price" name="price" readonly
+                                            placeholder="Orientacyjna cena">
+                                </div>
+                                <div class="form-group" data-field="budget">
+                                    <label for="budget">Budżet na podzespoły *</label>
+                                    <select id="budget" name="budget" required></select>
+                                </div>
+                                <div class="form-group" data-field="deadline">
+                                    <label for="deadline">Preferowany termin realizacji *</label>
+                                    <select id="deadline" name="deadline" required></select>
+                                </div>
+                                <div class="form-group" data-field="subject">
+                                    <label for="subject">Temat wiadomości *</label>
+                                    <input type="text" id="subject" name="subject" required
+                                            placeholder="Temat wiadomości *">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Opis projektu *</label>
+                                <textarea id="message"
+                                        name="message"
+                                        rows="4"
+                                        placeholder="Opis projektu *"
+                                        required></textarea>
+                            </div>
+                        </div>
+                        <!-- STEP 03 - CONTACT DETAILS -->
+                        <div class="form-step" data-step="3">
+                            <h4 class="form-step-title" tabindex="-1">
+                                Jak mogę się z Tobą skontaktować?
+                            </h4>
+                            <div class="form-group">
+                                <label for="name">Imię *</label>
+                                <input type="text"
+                                    id="name"
+                                    name="name"
+                                    autocomplete="given-name"
+                                    placeholder="Jan"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Adres e-mail *</label>
+                                <input type="email"
+                                    id="email"
+                                    name="email"
+                                    autocomplete="email"
+                                    placeholder="jan@example.com"
+                                    required>
+                            </div>
+                            <p class="form-privacy">
+                                Informacje dotyczące przetwarzania danych
+                                znajdziesz w
+                                <a href="documents/polityka-prywatnosci.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer">
+                                    polityce prywatności <span aria-hidden="true">&#8599;</span><span class="visually-hidden">(otwiera się w nowej karcie)</span>
+                                </a>.
+                            </p>
+                            <p class="form-required">
+                                * Pola wymagane
+                            </p>
+                        </div>
+                        <!-- FORM NAVIGATION -->
+                        <div class="form-navigation">
+                            <button type="button"
+                                    class="form-button form-prev"
+                                    disabled>
+                                &larr; Wstecz
+                            </button>
+                            <button type="button"
+                                    class="form-button form-next">
+                                Dalej &rarr;
+                            </button>
+                            <button type="submit"
+                                    class="form-button form-submit"
+                                    disabled
+                                    hidden>
+                                Wyślij wiadomość
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <a href="#about" class="scroll-indicator scroll-up" aria-label="Wróć na górę">
+                <span class="scroll-text">Wróć na górę</span>
+                <span class="scroll-mouse">
+                    <span class="scroll-wheel"></span>
+                </span>
+                <span class="scroll-arrow"></span>
+            </a>
+            <footer class="footer">
+                <div class="container footer-container">
+                    <div class="footer-socials">
+                        <img src="images/icons/github.svg" class="social-icon" alt="GitHub">
+                        <img src="images/icons/linkedin.svg" class="social-icon" alt="LinkedIn">
+                        <img src="images/icons/facebook.svg" class="social-icon" alt="Facebook">
+                    </div>
+                    <div class="footer-center">
+                        <a href="mailto:rafal_walasek@interia.pl" class="footer-email">
+                            rafal_walasek@interia.pl
+                        </a>
+                        <p class="footer-copyright">
+                            &copy; <span id="current-year">2026</span> WalasTech.
+                        </p>
+                    </div>
+                    <a href="documents/polityka-prywatnosci.pdf"
+                    class="footer-privacy"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                        Polityka prywatności <span aria-hidden="true">&#8599;</span><span class="visually-hidden">(otwiera się w nowej karcie)</span>
+                    </a>
+                </div>
+            </footer>
+        </section>
+    </main>
+</body>
+</html>
