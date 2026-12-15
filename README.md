@@ -19,13 +19,13 @@ Zrobione: układ strony, formularz 3-krokowy z walidacją; analiza i plan. Kod p
 ## Przegląd 14.12
 - Zrobione 15.12: cała strona w lokalnym foncie Inter (`fonts/`), usunięte nieużywane fonty i obrazy PNG. Sprawdzone w przeglądarce: 1280, 768, 375 px, bez przewijania poziomego i błędów konsoli.
 - Zrobione 15.12: nagłówki mobile, strzałki jako SVG, poprawki tekstów, meta description, Open Graph, favicon, `robots.txt`, `<noscript>`, stopka poza `<main>`. Po wdrożeniu dodać: canonical, og:url, og:image (adresy bezwzględne), sitemap.
-- Formularz uproszczony: krok 2 tylko opis (+ pole `purpose`: „do czego komputer” albo „branża/cel strony”), bez cen/budżetów/terminów. Pola: service, purpose, message, name, email. Przy podpięciu wysyłki usunąć `console.debug` z `handleSubmit`.
+- Formularz uproszczony: krok 2 tylko opis (+ pole `purpose`: „do czego komputer” albo „branża/cel strony”), bez cen/budżetów/terminów. Pola: service, purpose, message, name, email. 
 - Test 15.12 (320–1920 px, poziomo 844×390): bez przewijania poziomego i ucięć; SEO/HTML: 1×h1, alt, id, kotwice, zasoby bez błędów. Zostaje: hero.webp 299 px rozciągnięte do 350 px, canonical/og:url/sitemap po wdrożeniu. Social w stopce podlinkowane (GitHub, LinkedIn, Facebook) 15.12.
 - Git: commity `e9f8d13` (wyjściowy), `b4678e0` (Inter), kolejny z poprawkami.
 - Do poprawy: etykiety formularza 769–890px; pole opisu 72px na telefonie; „Współpraca” i typy stron niespójne z ofertą; logo/zdjęcie za małe na retinę; martwe grafiki i zdublowany CSS.
 
 ## Następny krok
-Decyzja (15.12): hosting GitHub Pages (statyczny, bez PHP), więc formularz przez zewnętrzną usługę. Teraz: wybór i konfiguracja usługi, potem poprawki z przeglądu.
+Decyzja (15.12): hosting GitHub Pages (statyczny), formularz przez Formspree (`FORM_ENDPOINT` w `contact-form.js`, odbiorca rafal_walasek@interia.pl). Wysyłka podpięta i przetestowana z atrapą fetch; prawdziwy test wysyłki jeszcze nie zrobiony. Dalej: polityka prywatności (Formspree jako odbiorca danych), adres strony, wdrożenie.
 
 ## Potrzebne od Rafała
 Hosting, adresy GitHub/LinkedIn/Facebook, e-mail odbiorczy, dane administratora, potwierdzenie cen.

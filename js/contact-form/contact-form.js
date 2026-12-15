@@ -1,4 +1,12 @@
+const FORM_ENDPOINT = "https://formspree.io/f/mpprrowo"; // publiczny adres Formspree
+const SUBMIT_LABEL = "Wyślij wiadomość";
+const SUBMIT_LABEL_SENDING = "Wysyłanie…";
+
 const contactForm = document.querySelector(".contact-form");
+const formProgress = document.querySelector(".form-progress");
+const formError = document.querySelector(".form-error");
+const formSuccess = document.querySelector(".form-success");
+let isSending = false;
 const formSteps = contactForm.querySelectorAll(".form-step");
 const progressSteps = document.querySelectorAll(".progress-step");
 const prevButton = contactForm.querySelector(".form-prev");
@@ -191,7 +199,7 @@ function updateButtons() {
     nextButton.hidden = isLastStep();
     nextButton.disabled = !isStepValid(currentStep);
     submitButton.hidden = !isLastStep();
-    submitButton.disabled = !isLastStep() || !areAllStepsValid();
+    submitButton.disabled = isSending || !isLastStep() || !areAllStepsValid();
 }
 
 function updateProgress() {
@@ -230,21 +238,81 @@ function openDetailsForService(service) {
 /* =========================
    WYSYŁANIE
    ========================= */
-function handleSubmit(event) {
+function showSuccess() {
+    contactForm.reset();
+    activeService = null; // wymusza odświeżenie pól zależnych od usługi
+    updateServiceFields();
+    showStep(0);
+
+    contactForm.hidden = true;
+    formProgress.hidden = true;
+    formError.hidden = true;
+    formSuccess.hidden = false;
+    formSuccess.innerHTML = "";
+
+    const text = document.createElement("p");
+    text.textContent = "Dziękuję! Wiadomość została wysłana. Odpowiem najszybciej, jak to możliwe.";
+    const again = document.createElement("button");
+    again.type = "button";
+    again.className = "form-button";
+    again.textContent = "Wyślij kolejną wiadomość";
+    again.addEventListener("click", () => {
+        formSuccess.hidden = true;
+        formSuccess.innerHTML = "";
+        contactForm.hidden = false;
+        formProgress.hidden = false;
+        focusStepTitle();
+    });
+    formSuccess.append(text, again);
+    formSuccess.focus();
+}
+
+async function handleSubmit(event) {
     event.preventDefault();
 
-    if (!areAllStepsValid()) {
+    if (isSending || !areAllStepsValid()) {
         return;
     }
-    // Wysyłanie nie jest jeszcze wdrożone. Dane do wysłania
-    // (service, purpose, message, name, email) zbiera FormData.
+    // pole-pułapka wypełnione = bot; udajemy sukces, nic nie wysyłamy
+    if (contactForm.elements._gotcha.value !== "") {
+        showSuccess();
+        return;
+    }
+
+    isSending = true;
+    formError.hidden = true;
+    submitButton.disabled = true;
+    submitButton.textContent = SUBMIT_LABEL_SENDING;
+
     const formData = new FormData(contactForm);
-    console.debug("Dane formularza:", Object.fromEntries(formData));
-    alert(
-        "Wysyłanie formularza nie jest jeszcze uruchomione – " +
-        "wiadomość NIE została wysłana.\n" +
-        "Napisz proszę na adres: rafal_walasek@interia.pl"
-    );
+    const serviceLabel = contactForm
+        .querySelector('input[name="service"]:checked')
+        .closest("label")
+        .querySelector("span").textContent.trim();
+    formData.set("_subject", `WalasTech: zapytanie – ${serviceLabel}`);
+
+    let isSent = false;
+    try {
+        const response = await fetch(FORM_ENDPOINT, {
+            method: "POST",
+            body: formData,
+            headers: { Accept: "application/json" }
+        });
+        isSent = response.ok;
+    } catch (error) {
+        isSent = false;
+    }
+
+    isSending = false;
+    submitButton.textContent = SUBMIT_LABEL;
+    if (isSent) {
+        showSuccess();
+    } else {
+        formError.textContent =
+            "Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz na rafal_walasek@interia.pl.";
+        formError.hidden = false;
+        updateButtons();
+    }
 }
 
 /* =========================
@@ -291,6 +359,9 @@ serviceLinks.forEach((link) => {
 // Rezerwuje wysokość najwyższego wariantu formularza (krok 2 z polem purpose),
 // żeby przyciski nie przesuwały się po wyborze usługi.
 function reserveFormHeight() {
+    if (contactForm.hidden) {
+        return; // ukryty formularz ma wysokość 0
+    }
     const purposeGroup = purposeInput.closest(".form-group");
     const wasHidden = purposeGroup.hidden;
 

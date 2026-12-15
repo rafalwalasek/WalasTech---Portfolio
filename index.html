@@ -322,6 +322,8 @@
                                 * Pola wymagane
                             </p>
                         </div>
+                        <!-- pułapka na boty (Formspree), ukryta poza ekranem -->
+                        <input type="text" class="form-honeypot" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
                         <!-- FORM NAVIGATION -->
                         <div class="form-navigation">
                             <button type="button"
@@ -343,6 +345,8 @@
                             </button>
                         </div>
                     </form>
+                    <p class="form-error" role="alert" hidden></p>
+                    <div class="form-success" role="status" aria-live="polite" tabindex="-1" hidden></div>
                 </div>
             </div>
             <a href="#about" class="scroll-indicator scroll-up" aria-label="Wróć na górę">

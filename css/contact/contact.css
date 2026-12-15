@@ -362,3 +362,46 @@
     height: 0.9em;
     vertical-align: -0.1em;
 }
+
+/* =========================
+   FORM SUBMIT STATES
+   ========================= */
+.form-honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+.form-error {
+    margin-top: 8px;
+    color: #9f1d1d;
+    font-family: var(--font-main);
+    font-size: 14px;
+    line-height: 1.5;
+}
+.contact-form[hidden],
+.form-progress[hidden],
+.form-error[hidden],
+.form-success[hidden] {
+    display: none;
+}
+.form-success {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 16px;
+    min-height: 290px;
+    font-family: var(--font-main);
+    font-size: 16px;
+    line-height: 1.6;
+}
+.form-success:focus {
+    outline: none;
+}
+.form-success p {
+    color: #3f6b47;
+    font-weight: 500;
+}
