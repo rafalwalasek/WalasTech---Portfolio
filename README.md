@@ -22,10 +22,9 @@ Zrobione: układ strony, formularz 3-krokowy z walidacją; analiza i plan. Kod p
 - Formularz uproszczony: krok 2 tylko opis (+ pole `purpose`: „do czego komputer” albo „branża/cel strony”), bez cen/budżetów/terminów. Pola: service, purpose, message, name, email. 
 - Test 15.12 (320–1920 px, poziomo 844×390): bez przewijania poziomego i ucięć; SEO/HTML: 1×h1, alt, id, kotwice, zasoby bez błędów. Zostaje: hero.webp 299 px rozciągnięte do 350 px, canonical/og:url/sitemap po wdrożeniu. Social w stopce podlinkowane (GitHub, LinkedIn, Facebook) 15.12.
 - Git: commity `e9f8d13` (wyjściowy), `b4678e0` (Inter), kolejny z poprawkami.
-- Do poprawy: etykiety formularza 769–890px; pole opisu 72px na telefonie; „Współpraca” i typy stron niespójne z ofertą; logo/zdjęcie za małe na retinę; martwe grafiki i zdublowany CSS.
 
 ## Następny krok
-Decyzja (15.12): hosting GitHub Pages (statyczny), formularz przez Formspree (`FORM_ENDPOINT` w `contact-form.js`, odbiorca rafal_walasek@interia.pl). Wysyłka podpięta i przetestowana z atrapą fetch; prawdziwy test wysyłki zrobiony 15.12 (wiadomość dotarła). Dalej: polityka prywatności (Formspree jako odbiorca danych), adres strony, wdrożenie.
+Decyzja (15.12): hosting GitHub Pages (statyczny), formularz przez Formspree (`FORM_ENDPOINT` w `contact-form.js`, odbiorca rafal_walasek@interia.pl, plan darmowy 50 wiad./mc); wysyłka przetestowana. Polityka prywatności gotowa (`polityka-prywatnosci.html`). Zrobiony przegląd i refaktoryzacja CSS (15.12). Dalej: Rafał wrzuca na GitHub Pages, potem canonical, og:url, og:image, sitemap.xml pod prawdziwym adresem.
 
 ## Potrzebne od Rafała
 Hosting, adresy GitHub/LinkedIn/Facebook, e-mail odbiorczy, dane administratora, potwierdzenie cen.

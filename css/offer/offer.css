@@ -66,9 +66,7 @@
     aspect-ratio: 3 / 2;
     align-self: center;
     position: relative;
-}
-/* wąskie wygaszenie samych krawędzi – ukrywa prostokątny obrys */
-.offer-image {
+    /* wąskie wygaszenie samych krawędzi – ukrywa prostokątny obrys */
     mask-image:
         linear-gradient(to right, transparent, rgb(0 0 0 / 0.5) 2.5%, black 6%, black 94%, rgb(0 0 0 / 0.5) 97.5%, transparent),
         linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.5) 2.5%, black 6%, black 94%, rgb(0 0 0 / 0.5) 97.5%, transparent);
@@ -138,13 +136,6 @@
     --fade-bottom: 15%;
     --spot-1: 23% 44% at 21% 41%;  /* roślina i pudełka */
     --spot-2: 48% 22% at 52% 82%;  /* narzędzia i pamięci */
-}
-
-/* =========================
-   OFFER BUTTON
-   ========================= */
-.offer-button {
-    margin-top: auto;
 }
 
 /* =========================

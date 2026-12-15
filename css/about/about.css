@@ -35,18 +35,24 @@
     align-items: flex-start;
     gap: 20px;
 }
+/* typografia i fonty w jednym miejscu (dawniej osobna sekcja na końcu pliku) */
 .about-intro {
+    font-family: var(--font-main);
     font-size: 22px;
-    font-weight: 500;
+    font-weight: 700;
 }
 .about-title {
+    font-family: var(--font-main);
     font-size: 56px;
     font-weight: 700;
     line-height: 1.2;
+    letter-spacing: -2px;
 }
 .about-description {
+    font-family: var(--font-main);
     font-size: 18px;
     line-height: 1.8;
+    text-align: justify;
 }
 
 /* =========================
@@ -62,12 +68,13 @@
     display: inline-block;
     padding: 12px 28px;
     border: 1px solid #171717;
-    transition: background-color 0.3s ease,
-                color 0.3s ease;
-}
-.about-button {
     background-color: #171717;
     color: #ffffff;
+    font-family: var(--font-main);
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.3s ease,
+                color 0.3s ease;
 }
 .about-button:hover {
     background-color: #333333;
@@ -174,27 +181,9 @@
 /* =========================
    ABOUT TYPOGRAPHY
    ========================= */
-.about-intro {
-    font-family: var(--font-main);
-    font-weight: 700;
-}
 #typed-text,
 .typing-cursor {
     font-family: var(--font-main);
-    font-weight: 500;
-}
-.about-title {
-    font-family: var(--font-main);
-    font-weight: 700;
-    letter-spacing: -2px;
-}
-.about-description {
-    font-family: var(--font-main);
-    text-align: justify;
-}
-.about-button {
-    font-family: var(--font-main);
-    font-size: 14px;
     font-weight: 500;
 }
 .scroll-text {
