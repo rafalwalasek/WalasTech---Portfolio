@@ -16,10 +16,10 @@ Zrobione: układ strony, formularz 3-krokowy z walidacją; analiza i plan. Kod p
 6. Testy: przeglądarki, telefon.
 7. Wdrożenie: domena, HTTPS; bez nieużywanych grafik i README.
 
-## Przegląd 14.12 (kod bez zmian)
-- Fonty: akapity, listy, pola w Arial (body); nagłówki i przyciski JetBrains Mono; podtytuły Comic Neue. Do decyzji.
-- Mobile: „Kontakt” większy niż „Moja oferta” (`responsive.css`).
-- Do poprawy: strzałki ← → ↗ spoza subsetu fontu; etykiety formularza 769–890px; pole opisu 72px na telefonie; „Współpraca” i typy stron niespójne z ofertą; logo/zdjęcie za małe na retinę; martwe grafiki i zdublowany CSS.
+## Przegląd 14.12
+- Zrobione 15.12: cała strona w lokalnym foncie Inter (`fonts/`), usunięte nieużywane fonty i obrazy PNG. Sprawdzone w przeglądarce: 1280, 768, 375 px, bez przewijania poziomego i błędów konsoli.
+- Git: commit wyjściowy `e9f8d13`; zmiany fontów niezacommitowane.
+- Do poprawy: „Kontakt” większy niż „Moja oferta” na mobile (`responsive.css`); strzałki ← → ↗ spoza zakresu fontu (zastępczy krój); etykiety formularza 769–890px; pole opisu 72px na telefonie; „Współpraca” i typy stron niespójne z ofertą; logo/zdjęcie za małe na retinę; martwe grafiki i zdublowany CSS.
 
 ## Następny krok
 Decyzja (15.12): hosting GitHub Pages (statyczny, bez PHP), więc formularz przez zewnętrzną usługę. Teraz: wybór i konfiguracja usługi, potem poprawki z przeglądu.
