@@ -16,18 +16,18 @@
     font-size: 12px;
     color: #555;
 }
-.footer-email,
+/* e-mail jest zwykłym tekstem, bez linku */
+.footer-email {
+    overflow-wrap: anywhere;
+}
 .footer-privacy {
-    /* większy obszar klikalny bez zmiany układu */
-    padding: 6px 4px;
-    margin: -6px -4px;
+    /* pole dotyku min. 44 px wysokości bez zmiany układu */
+    padding: 13px 8px;
+    margin: -13px -8px;
     overflow-wrap: anywhere;
     transition: color 0.3s ease;
-}
-.footer-privacy {
     justify-self: end;
 }
-.footer-email:hover,
 .footer-privacy:hover {
     color: #171717;
     text-decoration: underline;
