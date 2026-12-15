@@ -25,7 +25,7 @@ Zrobione: układ strony, formularz 3-krokowy z walidacją; analiza i plan. Kod p
 - Do poprawy: etykiety formularza 769–890px; pole opisu 72px na telefonie; „Współpraca” i typy stron niespójne z ofertą; logo/zdjęcie za małe na retinę; martwe grafiki i zdublowany CSS.
 
 ## Następny krok
-Decyzja (15.12): hosting GitHub Pages (statyczny), formularz przez Formspree (`FORM_ENDPOINT` w `contact-form.js`, odbiorca rafal_walasek@interia.pl). Wysyłka podpięta i przetestowana z atrapą fetch; prawdziwy test wysyłki jeszcze nie zrobiony. Dalej: polityka prywatności (Formspree jako odbiorca danych), adres strony, wdrożenie.
+Decyzja (15.12): hosting GitHub Pages (statyczny), formularz przez Formspree (`FORM_ENDPOINT` w `contact-form.js`, odbiorca rafal_walasek@interia.pl). Wysyłka podpięta i przetestowana z atrapą fetch; prawdziwy test wysyłki zrobiony 15.12 (wiadomość dotarła). Dalej: polityka prywatności (Formspree jako odbiorca danych), adres strony, wdrożenie.
 
 ## Potrzebne od Rafała
 Hosting, adresy GitHub/LinkedIn/Facebook, e-mail odbiorczy, dane administratora, potwierdzenie cen.
