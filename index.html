@@ -5,6 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>WalasTech | Software & Hardware</title>
+    <meta name="description" content="WalasTech: strony internetowe oraz komputery składane na zamówienie. Dopasowane do potrzeb, budżetu i Twojego projektu. Skontaktuj się.">
+    <meta name="theme-color" content="#171717">
+
+    <!-- TODO po wdrożeniu: canonical, og:url, og:image (adresy bezwzględne), sitemap -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="WalasTech | Software & Hardware">
+    <meta property="og:description" content="Strony internetowe oraz komputery składane na zamówienie.">
+    <meta property="og:locale" content="pl_PL">
+    <!-- og:image wymaga adresu bezwzględnego po wdrożeniu -->
+    <meta property="og:image" content="images/hero.webp">
+    <meta name="twitter:card" content="summary">
+
+    <link rel="icon" type="image/png" href="images/logo.png">
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/header/header.css">
@@ -124,7 +137,7 @@
                         <ul class="offer-list">
                             <li>Strony wizytówkowe</li>
                             <li>Landing page</li>
-                            <li>Responsywny design (RWD)</li>
+                            <li>Responsywność (RWD)</li>
                             <li>Podstawowa optymalizacja SEO</li>
                         </ul>
                         <a href="#contact" class="offer-button" data-service="website">
@@ -159,7 +172,7 @@
             </div>
             <a href="#contact" class="scroll-indicator">
                 <span class="scroll-text">
-                    Porozmawiajmy o Twoim projekcie
+                    Przejdź do kontaktu
                 </span>
                 <span class="scroll-mouse">
                     <span class="scroll-wheel"></span>
@@ -200,6 +213,12 @@
                         </div>
                     </div>
                     <p class="visually-hidden" role="status" id="price-status"></p>
+                    <noscript>
+                        <p class="form-noscript">
+                            Formularz wymaga włączonej obsługi JavaScript. Napisz do nas bezpośrednio:
+                            <a href="mailto:rafal_walasek@interia.pl">rafal_walasek@interia.pl</a>.
+                        </p>
+                    </noscript>
                     <form class="contact-form">
                         <!-- STEP 01 - SERVICE -->
                         <div class="form-step active" data-step="1">
@@ -316,7 +335,7 @@
                                 <a href="documents/polityka-prywatnosci.pdf"
                                 target="_blank"
                                 rel="noopener noreferrer">
-                                    polityce prywatności <span aria-hidden="true">&#8599;</span><span class="visually-hidden">(otwiera się w nowej karcie)</span>
+                                    polityce prywatności <svg class="icon-arrow icon-arrow-inline" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12L12 4M5 4h7v7"/></svg><span class="visually-hidden">(otwiera się w nowej karcie)</span>
                                 </a>.
                             </p>
                             <p class="form-required">
@@ -328,11 +347,13 @@
                             <button type="button"
                                     class="form-button form-prev"
                                     disabled>
-                                &larr; Wstecz
+                                <svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M14 8H2M7 3L2 8l5 5"/></svg>
+                                Wstecz
                             </button>
                             <button type="button"
                                     class="form-button form-next">
-                                Dalej &rarr;
+                                Dalej
+                                <svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
                             </button>
                             <button type="submit"
                                     class="form-button form-submit"
@@ -351,30 +372,30 @@
                 </span>
                 <span class="scroll-arrow"></span>
             </a>
-            <footer class="footer">
-                <div class="container footer-container">
-                    <div class="footer-socials">
-                        <img src="images/icons/github.svg" class="social-icon" alt="GitHub">
-                        <img src="images/icons/linkedin.svg" class="social-icon" alt="LinkedIn">
-                        <img src="images/icons/facebook.svg" class="social-icon" alt="Facebook">
-                    </div>
-                    <div class="footer-center">
-                        <a href="mailto:rafal_walasek@interia.pl" class="footer-email">
-                            rafal_walasek@interia.pl
-                        </a>
-                        <p class="footer-copyright">
-                            &copy; <span id="current-year">2026</span> WalasTech.
-                        </p>
-                    </div>
-                    <a href="documents/polityka-prywatnosci.pdf"
-                    class="footer-privacy"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                        Polityka prywatności <span aria-hidden="true">&#8599;</span><span class="visually-hidden">(otwiera się w nowej karcie)</span>
-                    </a>
-                </div>
-            </footer>
         </section>
     </main>
+        <footer class="footer">
+            <div class="container footer-container">
+                <div class="footer-socials">
+                    <img src="images/icons/github.svg" class="social-icon" alt="GitHub">
+                    <img src="images/icons/linkedin.svg" class="social-icon" alt="LinkedIn">
+                    <img src="images/icons/facebook.svg" class="social-icon" alt="Facebook">
+                </div>
+                <div class="footer-center">
+                    <a href="mailto:rafal_walasek@interia.pl" class="footer-email">
+                        rafal_walasek@interia.pl
+                    </a>
+                    <p class="footer-copyright">
+                        &copy; <span id="current-year">2026</span> WalasTech
+                    </p>
+                </div>
+                <a href="documents/polityka-prywatnosci.pdf"
+                class="footer-privacy"
+                target="_blank"
+                rel="noopener noreferrer">
+                    Polityka prywatności <svg class="icon-arrow icon-arrow-inline" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12L12 4M5 4h7v7"/></svg><span class="visually-hidden">(otwiera się w nowej karcie)</span>
+                </a>
+            </div>
+        </footer>
 </body>
 </html>

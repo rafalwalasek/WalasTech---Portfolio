@@ -3,6 +3,7 @@
    ========================= */
 .footer {
     width: 100%;
+    background-color: #e9ded0;
     border-top: 1px solid rgba(0, 0, 0, 0.15);
 }
 .footer-container {

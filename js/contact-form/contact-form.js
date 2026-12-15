@@ -44,11 +44,11 @@ const formConfig = {
             deadlineLabel: "Preferowany termin realizacji",
             messageLabel: "Opis projektu",
             categories: {
-                "Gaming": { budgets: ["2000–2500 zł", "2500–3000 zł", "3000+ zł"] },
-                "Praca biurowa": { budgets: ["1000–2000 zł", "2000–3000 zł", "3000+ zł"] },
-                "Praca specjalistyczna": { budgets: ["2000–2500 zł", "2500–3000 zł", "3000+ zł"] },
-                "Nauka": { budgets: ["1000–2000 zł", "2000–3000 zł", "3000+ zł"] },
-                "Uniwersalne": { budgets: ["1500–2000 zł", "2000–3000 zł", "3000+ zł"] },
+                "Gaming": { budgets: ["2000–2500 zł", "2500–3000 zł", "powyżej 3000 zł"] },
+                "Praca biurowa": { budgets: ["1000–2000 zł", "2000–3000 zł", "powyżej 3000 zł"] },
+                "Praca specjalistyczna": { budgets: ["2000–2500 zł", "2500–3000 zł", "powyżej 3000 zł"] },
+                "Nauka": { budgets: ["1000–2000 zł", "2000–3000 zł", "powyżej 3000 zł"] },
+                "Uniwersalne": { budgets: ["1500–2000 zł", "2000–3000 zł", "powyżej 3000 zł"] },
                 "Inne": { budgets: ["Wycena indywidualna"] }
             }
         },
