@@ -288,6 +288,26 @@ serviceLinks.forEach((link) => {
     });
 });
 
+// Rezerwuje wysokość najwyższego wariantu formularza (krok 2 z polem purpose),
+// żeby przyciski nie przesuwały się po wyborze usługi.
+function reserveFormHeight() {
+    const purposeGroup = purposeInput.closest(".form-group");
+    const wasHidden = purposeGroup.hidden;
+
+    contactForm.style.minHeight = "";
+    purposeGroup.hidden = false;
+    contactForm.style.minHeight = `${contactForm.getBoundingClientRect().height}px`;
+    purposeGroup.hidden = wasHidden;
+}
+
+let reserveTimer;
+window.addEventListener("resize", () => {
+    clearTimeout(reserveTimer);
+    reserveTimer = setTimeout(reserveFormHeight, 150);
+});
+
 createErrorElements();
 updateServiceFields();
 showStep(currentStep);
+reserveFormHeight();
+document.fonts.ready.then(reserveFormHeight);
