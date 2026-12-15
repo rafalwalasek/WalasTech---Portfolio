@@ -36,7 +36,16 @@
     display: flex;
     align-items: center;
     justify-self: start;
-    gap: 20px;
+    gap: 0;
+}
+/* pole dotyku ok. 44 px przy zachowaniu odstępu między ikonami */
+.social-link {
+    display: flex;
+    padding: 10px;
+}
+.social-link:focus-visible {
+    outline: 2px solid #171717;
+    outline-offset: 2px;
 }
 .social-icon {
     width: 24px;

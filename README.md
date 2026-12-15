@@ -20,6 +20,7 @@ Zrobione: układ strony, formularz 3-krokowy z walidacją; analiza i plan. Kod p
 - Zrobione 15.12: cała strona w lokalnym foncie Inter (`fonts/`), usunięte nieużywane fonty i obrazy PNG. Sprawdzone w przeglądarce: 1280, 768, 375 px, bez przewijania poziomego i błędów konsoli.
 - Zrobione 15.12: nagłówki mobile, strzałki jako SVG, poprawki tekstów, meta description, Open Graph, favicon, `robots.txt`, `<noscript>`, stopka poza `<main>`. Po wdrożeniu dodać: canonical, og:url, og:image (adresy bezwzględne), sitemap.
 - Formularz uproszczony: krok 2 tylko opis (+ pole `purpose`: „do czego komputer” albo „branża/cel strony”), bez cen/budżetów/terminów. Pola: service, purpose, message, name, email. Przy podpięciu wysyłki usunąć `console.debug` z `handleSubmit`.
+- Test 15.12 (320–1920 px, poziomo 844×390): bez przewijania poziomego i ucięć; SEO/HTML: 1×h1, alt, id, kotwice, zasoby bez błędów. Zostaje: hero.webp 299 px rozciągnięte do 350 px, linki e-mail i polityki w stopce 31 px wysokości (<44), canonical/og:url/sitemap po wdrożeniu. Social w stopce podlinkowane (GitHub, LinkedIn, Facebook) 15.12.
 - Git: commity `e9f8d13` (wyjściowy), `b4678e0` (Inter), kolejny z poprawkami.
 - Do poprawy: etykiety formularza 769–890px; pole opisu 72px na telefonie; „Współpraca” i typy stron niespójne z ofertą; logo/zdjęcie za małe na retinę; martwe grafiki i zdublowany CSS.
 
