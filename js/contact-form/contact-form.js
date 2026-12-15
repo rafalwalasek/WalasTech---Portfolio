@@ -4,15 +4,9 @@ const progressSteps = document.querySelectorAll(".progress-step");
 const prevButton = contactForm.querySelector(".form-prev");
 const nextButton = contactForm.querySelector(".form-next");
 const submitButton = contactForm.querySelector(".form-submit");
-const priceNote = contactForm.querySelector(".form-price-note");
-const categorySelect = contactForm.querySelector("#category");
-const priceInput = contactForm.querySelector("#price");
-const budgetSelect = contactForm.querySelector("#budget");
-const deadlineSelect = contactForm.querySelector("#deadline");
-const subjectInput = contactForm.querySelector("#subject");
+const purposeInput = contactForm.querySelector("#purpose");
 const messageField = contactForm.querySelector("#message");
 const serviceGroup = contactForm.querySelector(".service-options");
-const priceStatus = document.querySelector("#price-status");
 const serviceLinks = document.querySelectorAll("a[data-service]");
 
 const DETAILS_STEP = 1; // kroki liczymy od 0
@@ -20,55 +14,13 @@ let currentStep = 0;
 let activeService = null;
 
 /* =========================
-   KONFIGURACJA – tu zmieniasz rodzaje usług, ceny i budżety
+   KONFIGURACJA – podpowiedzi w opisie projektu dla każdej usługi
    ========================= */
-const formConfig = {
-    deadlines: ["Jak najszybciej", "W ciągu miesiąca", "Do ustalenia"],
-    services: {
-        website: {
-            categoryLabel: "Rodzaj strony",
-            deadlineLabel: "Preferowany termin realizacji",
-            messageLabel: "Opis projektu",
-            hasPrice: true,
-            categories: {
-                "Strona wizytówkowa": { price: "Od 500 zł" },
-                "Landing page": { price: "Od 700 zł" },
-                "Strona firmowa": { price: "Od 1000 zł" },
-                "Rozbudowana strona": { price: "Od 2000 zł" },
-                "Inna": { price: "Wycena indywidualna" }
-            }
-        },
-        computer: {
-            categoryLabel: "Przeznaczenie komputera",
-            budgetLabel: "Budżet na podzespoły",
-            deadlineLabel: "Preferowany termin realizacji",
-            messageLabel: "Opis projektu",
-            categories: {
-                "Gaming": { budgets: ["2000–2500 zł", "2500–3000 zł", "powyżej 3000 zł"] },
-                "Praca biurowa": { budgets: ["1000–2000 zł", "2000–3000 zł", "powyżej 3000 zł"] },
-                "Praca specjalistyczna": { budgets: ["2000–2500 zł", "2500–3000 zł", "powyżej 3000 zł"] },
-                "Nauka": { budgets: ["1000–2000 zł", "2000–3000 zł", "powyżej 3000 zł"] },
-                "Uniwersalne": { budgets: ["1500–2000 zł", "2000–3000 zł", "powyżej 3000 zł"] },
-                "Inne": { budgets: ["Wycena indywidualna"] }
-            }
-        },
-        cooperation: {
-            categoryLabel: "Rodzaj współpracy",
-            budgetLabel: "Orientacyjny budżet",
-            deadlineLabel: "Preferowany termin rozpoczęcia",
-            messageLabel: "Opis współpracy",
-            categories: {
-                "Jednorazowa": { budgets: ["200–500 zł", "500–1000 zł", "1000–3000 zł"] },
-                "Projektowa": { budgets: ["500–1000 zł", "1000–2000 zł", "2000–3000 zł"] },
-                "Stała": { budgets: ["300–500 zł/mies.", "500–1000 zł/mies.", "1000–3000 zł/mies."] },
-                "Inna": { budgets: ["Wycena indywidualna"] }
-            }
-        },
-        other: {
-            messageLabel: "Treść wiadomości",
-            hasSubject: true
-        }
-    }
+const messagePlaceholders = {
+    website: "Opisz, jaką stronę potrzebujesz",
+    computer: "Opisz swoje oczekiwania i orientacyjny budżet, jeśli chcesz",
+    cooperation: "Napisz, jaką współpracę masz na myśli",
+    other: "W czym mogę pomóc?"
 };
 
 /* =========================
@@ -79,55 +31,10 @@ function getSelectedService() {
     return checkedOption ? checkedOption.value : "";
 }
 
-// przed wyborem usługi przygotowujemy pola jak dla strony internetowej
-function getServiceConfig() {
-    return formConfig.services[activeService] || formConfig.services.website;
-}
-
 // Wyłączone pole (disabled) nie jest sprawdzane i nie trafia do FormData.
 function setFieldVisible(field, isVisible) {
     field.closest(".form-group").hidden = !isVisible;
     field.disabled = !isVisible;
-}
-
-// pierwsza pozycja to nazwa pola – nie da się jej wybrać jako odpowiedzi
-function setLabel(field, text) {
-    contactForm.querySelector(`label[for="${field.id}"]`).textContent = text;
-}
-
-function fillSelect(select, label = "", options) {
-    const placeholder = new Option("Wybierz", "", true, true);
-    placeholder.disabled = true;
-
-    select.replaceChildren(placeholder, ...options.map((text) => new Option(text)));
-    setLabel(select, `${label} *`);
-}
-
-// cena i budżet zależą od wybranego rodzaju (strony, komputera, współpracy)
-function updateCategoryFields() {
-    const config = getServiceConfig();
-    const category = config.categories?.[categorySelect.value];
-    const budgets = category?.budgets || [];
-
-    priceInput.value = category?.price || "";
-    priceStatus.textContent = category?.price ? `Orientacyjna cena: ${category.price}` : "";
-    fillSelect(budgetSelect, config.budgetLabel, budgets);
-    budgetSelect.disabled = budgets.length === 0;
-    // jedyna opcja (wycena indywidualna) wybiera się sama
-    if (budgets.length === 1) {
-        budgetSelect.selectedIndex = 1;
-    }
-    clearFieldError(budgetSelect);
-}
-
-// termin zostaje przy zmianie usługi, bo lista terminów jest wspólna
-function updateDeadlineField(config) {
-    const previousValue = deadlineSelect.value;
-
-    fillSelect(deadlineSelect, config.deadlineLabel, formConfig.deadlines);
-    if (config.categories && previousValue) {
-        deadlineSelect.value = previousValue;
-    }
 }
 
 function updateServiceFields() {
@@ -138,22 +45,10 @@ function updateServiceFields() {
         return;
     }
     activeService = service;
-    const config = getServiceConfig();
 
-    fillSelect(categorySelect, config.categoryLabel, Object.keys(config.categories || {}));
-    updateCategoryFields();
-    updateDeadlineField(config);
-
-    setFieldVisible(categorySelect, Boolean(config.categories));
-    setFieldVisible(priceInput, Boolean(config.hasPrice));
-    setFieldVisible(budgetSelect, Boolean(config.budgetLabel));
-    setFieldVisible(deadlineSelect, Boolean(config.categories));
-    setFieldVisible(subjectInput, Boolean(config.hasSubject));
-    budgetSelect.disabled = true; // aktywuje się po wyborze rodzaju
-
-    priceNote.classList.toggle("is-invisible", !config.hasPrice);
-    messageField.placeholder = `${config.messageLabel} *`;
-    setLabel(messageField, `${config.messageLabel} *`);
+    // przed wyborem usługi podpowiedź jak dla strony internetowej
+    messageField.placeholder = messagePlaceholders[service] || messagePlaceholders.website;
+    setFieldVisible(purposeInput, service === "computer");
     formSteps[DETAILS_STEP].querySelectorAll("input, select, textarea").forEach(clearFieldError);
 }
 
@@ -192,7 +87,7 @@ function getErrorMessage(field) {
         return getSelectedService() ? "" : "Wybierz rodzaj usługi.";
     }
     if (field.value.trim() === "") {
-        return field.tagName === "SELECT" ? "Wybierz opcję z listy." : "Uzupełnij to pole.";
+        return "Uzupełnij to pole.";
     }
     if (field.type === "email" && !field.checkValidity()) {
         return "Wpisz poprawny adres e-mail.";
@@ -324,7 +219,9 @@ function handleSubmit(event) {
         return;
     }
     // Wysyłanie nie jest jeszcze wdrożone. Dane do wysłania
-    // będzie można pobrać przez: new FormData(contactForm)
+    // (service, purpose, message, name, email) zbiera FormData.
+    const formData = new FormData(contactForm);
+    console.debug("Dane formularza:", Object.fromEntries(formData));
     alert(
         "Wysyłanie formularza nie jest jeszcze uruchomione – " +
         "wiadomość NIE została wysłana.\n" +
@@ -352,9 +249,6 @@ prevButton.addEventListener("click", () => {
 contactForm.addEventListener("change", (event) => {
     if (event.target.name === "service") {
         updateServiceFields();
-    }
-    if (event.target === categorySelect) {
-        updateCategoryFields();
     }
     updateShownError(event.target);
     updateButtons();

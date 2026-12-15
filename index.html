@@ -212,7 +212,6 @@
                             <span class="step-label">Kontakt</span>
                         </div>
                     </div>
-                    <p class="visually-hidden" role="status" id="price-status"></p>
                     <noscript>
                         <p class="form-noscript">
                             Formularz wymaga włączonej obsługi JavaScript. Napisz do nas bezpośrednio:
@@ -264,45 +263,27 @@
                         </div>
                         <!-- STEP 02 - PROJECT DETAILS -->
                         <div class="form-step" data-step="2">
-                            <div class="form-step-header">
-                                <h4 class="form-step-title" tabindex="-1">
-                                    Opowiedz mi o swoim projekcie
-                                </h4>
-                                <p class="form-price-note">
-                                    Ostateczna cena zależy od zakresu projektu
-                                </p>
-                            </div>
-                            <!-- opcje list i podpisy uzupełnia contact-form.js -->
-                            <div class="form-fields">
-                                <div class="form-group" data-field="category">
-                                    <label for="category">Rodzaj strony *</label>
-                                    <select id="category" name="category" required></select>
-                                </div>
-                                <div class="form-group" data-field="price">
-                                    <label for="price">Orientacyjna cena</label>
-                                    <input type="text" id="price" name="price" readonly
-                                            placeholder="Orientacyjna cena">
-                                </div>
-                                <div class="form-group" data-field="budget">
-                                    <label for="budget">Budżet na podzespoły *</label>
-                                    <select id="budget" name="budget" required></select>
-                                </div>
-                                <div class="form-group" data-field="deadline">
-                                    <label for="deadline">Preferowany termin realizacji *</label>
-                                    <select id="deadline" name="deadline" required></select>
-                                </div>
-                                <div class="form-group" data-field="subject">
-                                    <label for="subject">Temat wiadomości *</label>
-                                    <input type="text" id="subject" name="subject" required
-                                            placeholder="Temat wiadomości *">
-                                </div>
+                            <h4 class="form-step-title" tabindex="-1">
+                                Opowiedz mi o swoim projekcie
+                            </h4>
+                            <!-- pole "purpose" jest aktywne tylko dla komputera (contact-form.js) -->
+                            <div class="form-group" data-field="purpose" hidden>
+                                <label for="purpose">Do czego ma służyć komputer? *</label>
+                                <input type="text"
+                                    id="purpose"
+                                    name="purpose"
+                                    maxlength="120"
+                                    placeholder="np. gry, nauka, praca biurowa"
+                                    required
+                                    disabled>
                             </div>
                             <div class="form-group">
                                 <label for="message">Opis projektu *</label>
                                 <textarea id="message"
                                         name="message"
                                         rows="4"
-                                        placeholder="Opis projektu *"
+                                        maxlength="2000"
+                                        placeholder="Opisz, jaką stronę potrzebujesz"
                                         required></textarea>
                             </div>
                         </div>

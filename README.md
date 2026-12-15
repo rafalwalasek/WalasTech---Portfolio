@@ -19,6 +19,7 @@ Zrobione: układ strony, formularz 3-krokowy z walidacją; analiza i plan. Kod p
 ## Przegląd 14.12
 - Zrobione 15.12: cała strona w lokalnym foncie Inter (`fonts/`), usunięte nieużywane fonty i obrazy PNG. Sprawdzone w przeglądarce: 1280, 768, 375 px, bez przewijania poziomego i błędów konsoli.
 - Zrobione 15.12: nagłówki mobile, strzałki jako SVG, poprawki tekstów, meta description, Open Graph, favicon, `robots.txt`, `<noscript>`, stopka poza `<main>`. Po wdrożeniu dodać: canonical, og:url, og:image (adresy bezwzględne), sitemap.
+- Formularz uproszczony: krok 2 tylko opis (+ „do czego komputer” przy komputerze), bez cen/budżetów/terminów. Pola: service, purpose, message, name, email. Przy podpięciu wysyłki usunąć `console.debug` z `handleSubmit`.
 - Git: commity `e9f8d13` (wyjściowy), `b4678e0` (Inter), kolejny z poprawkami.
 - Do poprawy: etykiety formularza 769–890px; pole opisu 72px na telefonie; „Współpraca” i typy stron niespójne z ofertą; logo/zdjęcie za małe na retinę; martwe grafiki i zdublowany CSS.
 

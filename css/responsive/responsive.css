@@ -95,8 +95,7 @@
 
     /* CONTACT */
     .service-options,
-    .form-step,
-    .form-fields {
+    .form-step {
         grid-template-columns: minmax(0, 1fr);
     }
     .form-step {
@@ -119,8 +118,7 @@
 
 /* telefony: każdy krok ma własną, naturalną wysokość */
 @media (max-width: 768px) {
-    .form-step:not(.active),
-    .form-price-note.is-invisible {
+    .form-step:not(.active) {
         display: none;
     }
 }
@@ -268,12 +266,6 @@
     }
 }
 
-/* bardzo wąskie telefony: długie nazwy pól mieszczą się w listach */
-@media (max-width: 360px) {
-    .form-fields select {
-        padding-inline: 6px;
-    }
-}
 
 /* R10: ograniczenie animacji */
 @media (prefers-reduced-motion: reduce) {

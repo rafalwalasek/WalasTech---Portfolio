@@ -219,42 +219,8 @@
 .form-step[data-step="2"] .form-group:has(textarea) {
     flex: 1 0 auto;
 }
-.form-step-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 4px 16px;
-}
-.form-price-note {
-    font-size: 12px;
-    color: #555555;
-}
-/* ukryta, ale nadal zajmuje miejsce – formularz nie zmienia wysokości */
-.form-price-note.is-invisible {
-    visibility: hidden;
-}
-.form-fields {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0 16px; /* odstęp między rzędami daje miejsce na błąd */
-}
-.form-group[data-field="subject"] {
-    grid-column: 1 / -1;
-}
 .form-group[hidden] {
     display: none;
-}
-/* pola tekstowe w kroku 2 mają tę samą wysokość co listy */
-.form-fields input {
-    line-height: normal;
-}
-.form-group input[readonly] {
-    cursor: default;
-}
-.form-group select:disabled {
-    cursor: not-allowed;
-    opacity: 0.6;
 }
 
 /* =========================
