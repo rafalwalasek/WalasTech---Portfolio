@@ -5,6 +5,7 @@ const prevButton = contactForm.querySelector(".form-prev");
 const nextButton = contactForm.querySelector(".form-next");
 const submitButton = contactForm.querySelector(".form-submit");
 const purposeInput = contactForm.querySelector("#purpose");
+const purposeLabel = contactForm.querySelector('label[for="purpose"]');
 const messageField = contactForm.querySelector("#message");
 const serviceGroup = contactForm.querySelector(".service-options");
 const serviceLinks = document.querySelectorAll("a[data-service]");
@@ -21,6 +22,18 @@ const messagePlaceholders = {
     computer: "Opisz swoje oczekiwania i orientacyjny budżet, jeśli chcesz",
     cooperation: "Napisz, jaką współpracę masz na myśli",
     other: "W czym mogę pomóc?"
+};
+
+// pole "purpose" istnieje tylko dla usług wymienionych tutaj
+const purposeConfig = {
+    website: {
+        label: "Dla jakiej branży lub do czego ma służyć strona? *",
+        placeholder: "np. warsztat samochodowy, firma budowlana, portfolio"
+    },
+    computer: {
+        label: "Do czego ma służyć komputer? *",
+        placeholder: "np. gry, nauka, praca biurowa"
+    }
 };
 
 /* =========================
@@ -48,7 +61,12 @@ function updateServiceFields() {
 
     // przed wyborem usługi podpowiedź jak dla strony internetowej
     messageField.placeholder = messagePlaceholders[service] || messagePlaceholders.website;
-    setFieldVisible(purposeInput, service === "computer");
+    const purpose = purposeConfig[service];
+    if (purpose) {
+        purposeLabel.textContent = purpose.label;
+        purposeInput.placeholder = purpose.placeholder;
+    }
+    setFieldVisible(purposeInput, Boolean(purpose));
     formSteps[DETAILS_STEP].querySelectorAll("input, select, textarea").forEach(clearFieldError);
 }
 
