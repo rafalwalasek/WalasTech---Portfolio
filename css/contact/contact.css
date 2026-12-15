@@ -193,7 +193,7 @@
     visibility: hidden;
 }
 .form-step[data-step="1"] {
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto;
 }
 .form-step[data-step="3"] {
     grid-template-rows: none;
@@ -232,10 +232,12 @@
     grid-auto-rows: 1fr;
     gap: 12px 16px;
 }
+/* stała wysokość kart: nie zależy od wysokości pozostałych kroków */
 .service-option {
     display: flex;
     align-items: center;
     gap: 12px;
+    min-height: 72px;
     padding: 8px 16px;
     background-color: #f5eee6;
     border: 1px solid #b5a99c;
