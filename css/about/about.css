@@ -58,8 +58,7 @@
     flex-wrap: wrap;
     gap: 16px;
 }
-.about-button,
-.about-button-secondary {
+.about-button {
     display: inline-block;
     padding: 12px 28px;
     border: 1px solid #171717;
@@ -72,14 +71,6 @@
 }
 .about-button:hover {
     background-color: #333333;
-}
-.about-button-secondary {
-    background-color: transparent;
-    color: #171717;
-}
-.about-button-secondary:hover {
-    background-color: #171717;
-    color: #ffffff;
 }
 
 /* =========================
@@ -201,8 +192,7 @@
     font-family: var(--font-main);
     text-align: justify;
 }
-.about-button,
-.about-button-secondary {
+.about-button {
     font-family: var(--font-main);
     font-size: 14px;
     font-weight: 500;

@@ -188,11 +188,7 @@
     .about-title {
         font-size: 44px;
     }
-    .about-buttons {
-        gap: 12px;
-    }
-    .about-button,
-    .about-button-secondary {
+    .about-button {
         padding-inline: 18px;
     }
 }
