@@ -60,7 +60,10 @@
 .contact-form {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
     gap: 8px;
+    /* stała wysokość: krok 2 z dodatkowym polem jest najwyższy (ok. 289 px) */
+    min-height: 290px;
 }
 .form-group {
     display: flex;
