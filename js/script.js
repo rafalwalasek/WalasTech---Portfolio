@@ -84,22 +84,27 @@ header.addEventListener("focusout", (event) => {
 /* =========================
    TYPEWRITER
    ========================= */
-// jedna rola wpisana raz (ok. 1,5 s), potem kursor przestaje migać
+// role wpisują się po kolei w pętli, po każdej 3 s przerwy
 const typedText = document.querySelector("#typed-text");
 const typingCursor = document.querySelector(".typing-cursor");
-const role = document.querySelector("#role-name").textContent.trim();
+// lista ról: ukryty tekst w index.html, rozdzielony przecinkami
+const roles = document.querySelector("#role-name").textContent.split(",")
+    .map((item) => item.trim());
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-function typeText(letterCount) {
+function typeText(roleIndex, letterCount) {
+    const role = roles[roleIndex];
     typedText.textContent = role.substring(0, letterCount);
 
     if (letterCount < role.length) {
-        setTimeout(typeText, 100, letterCount + 1);
-    } else {
+        setTimeout(typeText, 100, roleIndex, letterCount + 1);
+    } else if (reducedMotion.matches) {
         typingCursor.classList.add("is-done");
+    } else {
+        setTimeout(typeText, 3000, (roleIndex + 1) % roles.length, 0);
     }
 }
-typeText(reducedMotion.matches ? role.length : 0);
+typeText(0, reducedMotion.matches ? roles[0].length : 0);
 
 /* =========================
    FOOTER YEAR
